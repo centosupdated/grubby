@@ -1,26 +1,27 @@
-From 2f05c14de6ef2cf27816f64f3cbc80903ecef3b1 Mon Sep 17 00:00:00 2001
+From 92c61a05e30bd5e68efac2f92ea520f47ce5416b Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Mon, 18 Nov 2013 14:44:13 -0500
 Subject: [PATCH] Honor "linux16" and "initrd16"
 
 Resolves: rhbz#1031192
+Resolves: rhbz#1034743
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- grubby.c                 | 61 +++++++++++++++++++++---------
- test.sh                  |  9 +++++
+ grubby.c                 | 63 ++++++++++++++++++++++---------
+ test.sh                  | 16 ++++++++
  test/grub2.10            | 84 +++++++++++++++++++++++++++++++++++++++++
  test/grub2.11            | 97 +++++++++++++++++++++++++++++++++++++++++++++++
  test/results/add/g2-1.10 | 96 +++++++++++++++++++++++++++++++++++++++++++++++
  test/results/add/g2-1.11 | 98 ++++++++++++++++++++++++++++++++++++++++++++++++
- 6 files changed, 428 insertions(+), 17 deletions(-)
+ 6 files changed, 437 insertions(+), 17 deletions(-)
  create mode 100644 test/grub2.10
  create mode 100644 test/grub2.11
  create mode 100644 test/results/add/g2-1.10
  create mode 100644 test/results/add/g2-1.11
 
 diff --git a/grubby.c b/grubby.c
-index 3de53b3..96f2dd0 100644
+index 3de53b3..5dc5487 100644
 --- a/grubby.c
 +++ b/grubby.c
 @@ -90,7 +90,9 @@ enum lineType_e {
@@ -59,10 +60,11 @@ index 3de53b3..96f2dd0 100644
  }
  
  char *grub2ExtractTitle(struct singleLine * line) {
-@@ -719,6 +723,15 @@ static enum lineType_e preferredLineType(enum lineType_e type,
+@@ -719,6 +723,17 @@ static enum lineType_e preferredLineType(enum lineType_e type,
  	default:
  	    return type;
  	}
++#if defined(__i386__) || defined(__x86_64__)
 +    } else if (cfi == &grub2ConfigType) {
 +	switch (type) {
 +	case LT_KERNEL:
@@ -72,10 +74,11 @@ index 3de53b3..96f2dd0 100644
 +	default:
 +	    return type;
 +	}
++#endif
      }
      return type;
  }
-@@ -1806,7 +1819,7 @@ int suitableImage(struct singleEntry * entry, const char * bootPrefix,
+@@ -1806,7 +1821,7 @@ int suitableImage(struct singleEntry * entry, const char * bootPrefix,
  	return 0;
      }
  
@@ -84,7 +87,7 @@ index 3de53b3..96f2dd0 100644
      if (!line) {
  	notSuitablePrintf(entry, 0, "no line found\n");
  	return 0;
-@@ -1940,7 +1953,7 @@ struct singleEntry * findEntryByPath(struct grubConfig * config,
+@@ -1940,7 +1955,7 @@ struct singleEntry * findEntryByPath(struct grubConfig * config,
  	entry = findEntryByIndex(config, indexVars[i]);
  	if (!entry) return NULL;
  
@@ -93,7 +96,7 @@ index 3de53b3..96f2dd0 100644
  	if (!line) return NULL;
  
  	if (index) *index = indexVars[i];
-@@ -1991,9 +2004,9 @@ struct singleEntry * findEntryByPath(struct grubConfig * config,
+@@ -1991,9 +2006,9 @@ struct singleEntry * findEntryByPath(struct grubConfig * config,
  	    for (line = entry->lines; line; line = line->next) {
  		enum lineType_e ct = checkType;
  		if (entry->multiboot && checkType == LT_KERNEL)
@@ -105,7 +108,7 @@ index 3de53b3..96f2dd0 100644
  		line = getLineByType(ct, line);
  		if (!line)
  		    break;  /* not found in this entry */
-@@ -2015,7 +2028,7 @@ struct singleEntry * findEntryByPath(struct grubConfig * config,
+@@ -2015,7 +2030,7 @@ struct singleEntry * findEntryByPath(struct grubConfig * config,
  	     * non-Linux boot entries (could find netbsd etc, though, which is
  	     * unfortunate)
  	     */
@@ -114,7 +117,7 @@ index 3de53b3..96f2dd0 100644
  		break; /* found 'im! */
  	}
  
-@@ -2249,7 +2262,7 @@ void displayEntry(struct singleEntry * entry, const char * prefix, int index) {
+@@ -2249,7 +2264,7 @@ void displayEntry(struct singleEntry * entry, const char * prefix, int index) {
  
      printf("index=%d\n", index);
  
@@ -123,7 +126,7 @@ index 3de53b3..96f2dd0 100644
      if (!line) {
          printf("non linux entry\n");
          return;
-@@ -2314,7 +2327,7 @@ void displayEntry(struct singleEntry * entry, const char * prefix, int index) {
+@@ -2314,7 +2329,7 @@ void displayEntry(struct singleEntry * entry, const char * prefix, int index) {
  	printf("root=%s\n", s);
      }
  
@@ -132,7 +135,7 @@ index 3de53b3..96f2dd0 100644
  
      if (line && line->numElements >= 2) {
  	if (!strncmp(prefix, line->elements[1].item, strlen(prefix)))
-@@ -2731,7 +2744,7 @@ struct singleLine * addLineTmpl(struct singleEntry * entry,
+@@ -2731,7 +2746,7 @@ struct singleLine * addLineTmpl(struct singleEntry * entry,
  	insertElement(newLine, val, 1, cfi);
  
  	/* but try to keep the rootspec from the template... sigh */
@@ -141,7 +144,7 @@ index 3de53b3..96f2dd0 100644
  	    char * rootspec = getRootSpecifier(tmplLine->elements[1].item);
  	    if (rootspec != NULL) {
  		free(newLine->elements[1].item);
-@@ -3101,7 +3114,7 @@ int updateActualImage(struct grubConfig * cfg, const char * image,
+@@ -3101,7 +3116,7 @@ int updateActualImage(struct grubConfig * cfg, const char * image,
  	    firstElement = 2;
  
  	} else {
@@ -150,7 +153,7 @@ index 3de53b3..96f2dd0 100644
  	    if (!line) {
  		/* no LT_KERNEL or LT_MBMODULE in this entry? */
  		continue;
-@@ -3302,10 +3315,10 @@ int updateInitrd(struct grubConfig * cfg, const char * image,
+@@ -3302,10 +3317,10 @@ int updateInitrd(struct grubConfig * cfg, const char * image,
      if (!image) return 0;
  
      for (; (entry = findEntryByPath(cfg, image, prefix, &index)); index++) {
@@ -163,7 +166,7 @@ index 3de53b3..96f2dd0 100644
          if (line)
              removeLine(entry, line);
          if (prefix) {
-@@ -3316,8 +3329,21 @@ int updateInitrd(struct grubConfig * cfg, const char * image,
+@@ -3316,8 +3331,21 @@ int updateInitrd(struct grubConfig * cfg, const char * image,
  	endLine = getLineByType(LT_ENTRY_END, entry->lines);
  	if (endLine)
  	    removeLine(entry, endLine);
@@ -187,7 +190,7 @@ index 3de53b3..96f2dd0 100644
          if (!line)
  	    return 1;
  	if (endLine) {
-@@ -3915,6 +3941,7 @@ int addNewKernel(struct grubConfig * config, struct singleEntry * template,
+@@ -3915,6 +3943,7 @@ int addNewKernel(struct grubConfig * config, struct singleEntry * template,
  	switch (config->cfi->entryStart) {
  	    case LT_KERNEL:
  	    case LT_KERNEL_EFI:
@@ -195,7 +198,7 @@ index 3de53b3..96f2dd0 100644
  		if (new->multiboot && config->cfi->mbHyperFirst) {
  		    /* fall through to LT_HYPER */
  		} else {
-@@ -4473,7 +4500,7 @@ int main(int argc, const char ** argv) {
+@@ -4473,7 +4502,7 @@ int main(int argc, const char ** argv) {
  	if (!entry) return 0;
  	if (!suitableImage(entry, bootPrefix, 0, flags)) return 0;
  
@@ -205,29 +208,32 @@ index 3de53b3..96f2dd0 100644
  
          rootspec = getRootSpecifier(line->elements[1].item);
 diff --git a/test.sh b/test.sh
-index 17b40fe..0dab284 100755
+index 17b40fe..5be4006 100755
 --- a/test.sh
 +++ b/test.sh
-@@ -461,10 +461,19 @@ if [ "$testgrub2" == "y" ]; then
-         --title='title' --initrd=/boot/new-initrd --boot-filesystem=/boot/ \
-         --copy-default
+@@ -536,6 +536,22 @@ if [ "$testgrub2" == "y" ]; then
  
-+    testing="GRUB2 add kernel with linux16"
-+    grub2Test grub2.10 add/g2-1.10 --add-kernel=/boot/new-kernel.img \
-+        --title='title' --initrd=/boot/new-initrd --boot-filesystem=/boot/ \
-+        --copy-default
+     testing="GRUB2 --default-index with default=saved_entry and empty grubenv"
+     grub2DisplayTest grub2.8 defaultindex/0 --env grubenv.0 --default-index
 +
-     testing="GRUB2 add initrd"
-     grub2Test grub2.2 add/g2-1.4 --update-kernel=/boot/new-kernel.img \
-         --initrd=/boot/new-initrd --boot-filesystem=/boot/
++    testlinux16=n
++    case $ARCH in
++        ia32|x86_64) testlinux16=y ;;
++    esac
++
++    if [ "$testlinux16" == "y" ]; then
++        testing="GRUB2 add kernel with linux16"
++        grub2Test grub2.10 add/g2-1.10 --add-kernel=/boot/new-kernel.img \
++            --title='title' --initrd=/boot/new-initrd --boot-filesystem=/boot/ \
++            --copy-default
++
++        testing="GRUB2 add initrd with linux16"
++        grub2Test grub2.11 add/g2-1.11 --update-kernel=/boot/new-kernel.img \
++            --initrd=/boot/new-initrd --boot-filesystem=/boot/
++    fi
+ fi
  
-+    testing="GRUB2 add initrd with linux16"
-+    grub2Test grub2.11 add/g2-1.11 --update-kernel=/boot/new-kernel.img \
-+        --initrd=/boot/new-initrd --boot-filesystem=/boot/
-+
-     testing="GRUB2 display default index"
-     grub2DisplayTest grub2.1 defaultindex/0 --default-index
-     grub2DisplayTest grub2.2 defaultindex/0 --default-index
+ testing="YABOOT add kernel"
 diff --git a/test/grub2.10 b/test/grub2.10
 new file mode 100644
 index 0000000..d010783
@@ -628,5 +634,5 @@ index 0000000..a11cb41
 +### BEGIN /etc/grub.d/90_persistent ###
 +### END /etc/grub.d/90_persistent ###
 -- 
-1.8.3.1
+1.8.4.2
 

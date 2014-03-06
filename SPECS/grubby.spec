@@ -1,16 +1,16 @@
 Name: grubby
 Version: 8.28
-Release: 3%{?dist}
+Release: 8%{?dist}
 Summary: Command line tool for updating bootloader configs
 Group: System Environment/Base
 License: GPLv2+
 URL: http://git.fedorahosted.org/git/grubby.git
-# we only pull git snaps at the moment
-# git clone git://git.fedorahosted.org/git/grubby.git
-# git archive --format=tar --prefix=grubby-%{version}/ HEAD |bzip2 > grubby-%{version}.tar.bz2
-Source0: %{name}-%{version}.tar.bz2
+Source0: https://git.fedorahosted.org/cgit/grubby.git/snapshot/%{name}-%{version}-1.tar.bz2
 Patch0: 0001-Use-PREFIX-during-make-install.patch
 Patch1: 0001-Honor-linux16-and-initrd16.patch
+Patch2: 0001-Only-set-RPM_OPT_FLAGS-if-undefined.patch
+Patch3: 0001-Drop-SEGV-handler.patch
+Patch4: 0001-Fix-a-crash-with-kernel.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: pkgconfig glib2-devel popt-devel 
@@ -35,7 +35,7 @@ which install new kernels and need to find information about the current boot
 environment.
 
 %prep
-%setup -q
+%setup -q -n %{name}-%{version}-1
 
 git init
 git config user.email "noone@example.com"
@@ -77,6 +77,31 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Thu Mar 06 2014 Peter Jones <pjones@redhat.com> - 8.28-8
+- Fix crash when config file doesn't match command line.
+  Related: rhbz#1070646
+- Make crashes work with abrt better.
+  Resolves: rhbz#1070646
+
+* Wed Jan 29 2014 Peter Jones <pjones@redhat.com> - 8.28-7
+- Update to make sure the source url is correct.
+  Related: rhbz#1034743
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 8.28-6
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 8.28-5
+- Mass rebuild 2013-12-27
+
+* Fri Dec 06 2013 Peter Jones <pjones@redhat.com> - 8.28-4
+- Make patch from -3 only do that on x86.
+  Resolves: rhbz#1034743
+
+* Wed Nov 27 2013 d.marlin <dmarlin@redhat.com>
+- Only set RPM_OPT_FLAGS if undefined to avoid overwriting 
+  the platform defaults.
+  Resolves: rhbz#1023793
+
 * Mon Nov 18 2013 Peter Jones <pjones@redhat.com> - 8.28-3
 - Honor linux16 and initrd16 in grub.cfg
   Resolves: rhbz#1031192
