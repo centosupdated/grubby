@@ -1,7 +1,7 @@
-From ec1c7aeb9c4d46f3e0a1362137c5eeb0902f13cd Mon Sep 17 00:00:00 2001
+From 149a5e63ff5fc58d4cea9024d2ecfdd7f755fbc4 Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Thu, 27 Feb 2014 10:35:59 +0100
-Subject: [PATCH] Drop SEGV handler
+Subject: [PATCH 04/16] Drop SEGV handler
 
 The generated tracebacks are mostly useless without debuginfo (which is likely
 not present if the crash is not anticipated) and prevent ABRT from doing a
@@ -13,10 +13,10 @@ Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
  1 file changed, 17 deletions(-)
 
 diff --git a/grubby.c b/grubby.c
-index b90fb4b..8d14a35 100644
+index 4488636..d33ce6e 100644
 --- a/grubby.c
 +++ b/grubby.c
-@@ -4100,21 +4100,6 @@ int addNewKernel(struct grubConfig * config, struct singleEntry * template,
+@@ -4029,21 +4029,6 @@ int addNewKernel(struct grubConfig * config, struct singleEntry * template,
      return 0;
  }
  
@@ -38,7 +38,7 @@ index b90fb4b..8d14a35 100644
  int main(int argc, const char ** argv) {
      poptContext optCon;
      const char * grubConfig = NULL;
-@@ -4255,8 +4240,6 @@ int main(int argc, const char ** argv) {
+@@ -4182,8 +4167,6 @@ int main(int argc, const char ** argv) {
  
      useextlinuxmenu=0;
  
@@ -48,5 +48,5 @@ index b90fb4b..8d14a35 100644
      for (int j = 1; j < argc; j++)
  	i += strlen(argv[j]) + 1;
 -- 
-1.8.3.1
+1.9.3
 

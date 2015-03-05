@@ -1,0 +1,28 @@
+From e3290d26354228a6d1ffa0e24377c35a53ef780f Mon Sep 17 00:00:00 2001
+From: Peter Jones <pjones@redhat.com>
+Date: Wed, 12 Feb 2014 10:58:48 -0500
+Subject: [PATCH 07/16] Actually /USE/ $DEVTREE in new-kernel-pkg.
+
+Resolves: rhbz#1063534
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
+---
+ new-kernel-pkg | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/new-kernel-pkg b/new-kernel-pkg
+index 30477cc..f4fd275 100755
+--- a/new-kernel-pkg
++++ b/new-kernel-pkg
+@@ -224,7 +224,7 @@ install() {
+ 	[ -n "$verbose" ] && echo "adding $version to $grub2EfiConfig"
+ 
+ 	$grubby --grub2 -c $grub2EfiConfig --efi \
+-	    --add-kernel=$kernelImage \
++	    --add-kernel=$kernelImage $DEVTREE \
+ 	    $INITRD --copy-default $makedefault --title "$title" \
+ 	    ${mbkernel:+--add-multiboot="$mbkernel"} \
+ 	    ${mbargs:+--mbargs="$mbargs"} \
+-- 
+1.9.3
+

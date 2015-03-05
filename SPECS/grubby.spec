@@ -1,16 +1,29 @@
 Name: grubby
 Version: 8.28
-Release: 8%{?dist}
+Release: 11%{?dist}
 Summary: Command line tool for updating bootloader configs
 Group: System Environment/Base
 License: GPLv2+
 URL: http://git.fedorahosted.org/git/grubby.git
 Source0: https://git.fedorahosted.org/cgit/grubby.git/snapshot/%{name}-%{version}-1.tar.bz2
-Patch0: 0001-Use-PREFIX-during-make-install.patch
-Patch1: 0001-Honor-linux16-and-initrd16.patch
-Patch2: 0001-Only-set-RPM_OPT_FLAGS-if-undefined.patch
-Patch3: 0001-Drop-SEGV-handler.patch
-Patch4: 0001-Fix-a-crash-with-kernel.patch
+Patch0001: 0001-Use-PREFIX-during-make-install.patch
+Patch0002: 0002-Honor-linux16-and-initrd16.patch
+Patch0003: 0003-Only-set-RPM_OPT_FLAGS-if-undefined.patch
+Patch0004: 0004-Drop-SEGV-handler.patch
+Patch0005: 0005-grub-Fix-a-crash-with-kernel-line-without-being-prec.patch
+Patch0006: 0006-Support-devicetree-directive-in-grub2.patch
+Patch0007: 0007-Actually-USE-DEVTREE-in-new-kernel-pkg.patch
+Patch0008: 0008-Fix-bad-check-for-new-kernel-pkg-s-command-line-argu.patch
+Patch0009: 0009-Actually-do-a-fix-for-rhbz-1082318-that-fixes-the-is.patch
+Patch0010: 0010-Use-the-correct-load-commands-for-aarch64-efi.patch
+Patch0011: 0011-Tell-a-slightly-better-fib-about-default-bootloader-.patch
+Patch0012: 0012-Make-findTemplate-actually-return-the-saved-default.patch
+Patch0013: 0013-If-we-re-using-multiboot-add-a-new-mbmodule-not-an-i.patch
+Patch0014: 0014-Support-filtering-update-kernel-by-title-as-well.patch
+Patch0015: 0015-If-we-re-on-a-zipl-based-platform-use-banner-passed-.patch
+Patch0016: 0016-Conditionally-create-debug-entries-when-installing-k.patch
+Patch0017: 0001-Don-t-put-spaces-in-debug-entries-on-zipl-platforms.patch
+Patch0018: 0002-Strdup-the-right-place-in-title-extraction.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: pkgconfig glib2-devel popt-devel 
@@ -43,6 +56,8 @@ git config user.name "no one"
 git add .
 git commit -a -q -m "%{version} baseline"
 git am %{patches} </dev/null
+git config --unset user.email
+git config --unset user.name
 
 %build
 make %{?_smp_mflags}
@@ -56,6 +71,7 @@ make install DESTDIR=$RPM_BUILD_ROOT PREFIX=%{_prefix} mandir=%{_mandir}
 %ifarch %{arm}
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/sysconfig/
 install -p uboot $RPM_BUILD_ROOT%{_sysconfdir}/sysconfig/uboot
+touch $RPM_BUILD_ROOT%{_sysconfdir}/sysconfig/kernel
 mkdir -p $RPM_BUILD_ROOT/boot
 echo " " >> $RPM_BUILD_ROOT/boot/boot.scr
 %endif
@@ -71,12 +87,32 @@ rm -rf $RPM_BUILD_ROOT
 %{_prefix}/sbin/new-kernel-pkg
 %{_prefix}/sbin/grubby
 %{_mandir}/man8/*.8*
+%ghost %config(noreplace) %{_sysconfdir}/sysconfig/kernel
 %ifarch %{arm}
 %config(noreplace) %{_sysconfdir}/sysconfig/uboot
 %config(noreplace) /boot/boot.scr
 %endif
 
 %changelog
+* Tue Nov 11 2014 Peter Jones <pjones@redhat.com> - 8.28-11
+- Fix a memory corruption issue we're hitting on s390/s390x
+  Resolves: rhbz#1152152
+- Don't use spaces on zipl platforms to describe debugging entries
+  Related: rhbz#1152152
+
+* Thu Sep 25 2014 Peter Jones <pjones@redhat.com> - 8.28-10
+- Use the correct load commands for aarch64 efi.
+  Resolves: rhbz#1081269
+- Support "devicetree" directive in grub2.
+  Resolves: rhbz#1063534
+- Explain the default bootloaders and configuration paths slightly better
+  in the manual.
+  Resolves: rhbz#1001664
+- Conditionally create debug entries when installing kernels.
+  Resolves: rhbz#957681
+- Make sure --banner from the command line is used correctly.
+  Resolves: rhbz#1032048
+
 * Thu Mar 06 2014 Peter Jones <pjones@redhat.com> - 8.28-8
 - Fix crash when config file doesn't match command line.
   Related: rhbz#1070646

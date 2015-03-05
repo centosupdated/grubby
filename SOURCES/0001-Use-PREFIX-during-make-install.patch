@@ -1,18 +1,20 @@
-From 57944dd96c2c14cac66ec29e99500357c189f8e7 Mon Sep 17 00:00:00 2001
+From 5ed33f682272c88bd6eadf91f2688a1520e28b53 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 13 Sep 2013 10:37:10 -0400
-Subject: [PATCH] Use $(PREFIX) during make install.
+Subject: [PATCH 01/16] Use $(PREFIX) during make install.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- Makefile | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ Makefile | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/Makefile b/Makefile
-index 5dbf0f7..ad83c33 100644
+index 3f6370b..5a151ce 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -44,12 +44,12 @@ test: all
+@@ -42,14 +42,14 @@ test: all
+ 	@./test.sh
+ 
  install: all
 -	mkdir -p $(DESTDIR)/sbin
 +	mkdir -p $(DESTDIR)$(PREFIX)/sbin
@@ -30,5 +32,5 @@ index 5dbf0f7..ad83c33 100644
  	fi
  
 -- 
-1.8.3.1
+1.9.3
 
