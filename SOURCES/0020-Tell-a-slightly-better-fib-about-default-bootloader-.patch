@@ -1,7 +1,7 @@
-From 6798634625ff6525632bf1fa26a54b85bd3cba5b Mon Sep 17 00:00:00 2001
+From 0228a8f2a0db3f3b86860c610de5e6624c089a48 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 12 Sep 2014 15:50:05 -0400
-Subject: [PATCH 11/16] Tell a slightly better fib about default bootloader
+Subject: [PATCH 20/41] Tell a slightly better fib about default bootloader
  config paths.
 
 It's not going to be right everywhere, but... whatever.
@@ -42,5 +42,5 @@ index d79e60e..9d7a1fd 100644
  There are a number of ways to specify the kernel used for \fB-\-info\fR,
  \fB-\-remove-kernel\fR, and \fB-\-update-kernel\fR. Specificying \fBDEFAULT\fR
 -- 
-1.9.3
+2.4.3
 

@@ -1,7 +1,7 @@
-From 058afd893cef267ee5d88f331da5c64708378b8b Mon Sep 17 00:00:00 2001
+From 87408a542b2626078e69ba019d2c581ebabc104e Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 11 Feb 2014 10:24:48 -0500
-Subject: [PATCH 06/16] Support "devicetree" directive in grub2.
+Subject: [PATCH 06/41] Support "devicetree" directive in grub2.
 
 Resolves: rhbz#1063534
 
@@ -11,7 +11,7 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/new-kernel-pkg b/new-kernel-pkg
-index 7fec1fe..30477cc 100755
+index 4fa94b7..7479557 100755
 --- a/new-kernel-pkg
 +++ b/new-kernel-pkg
 @@ -111,6 +111,7 @@ initrd=""
@@ -44,7 +44,7 @@ index 7fec1fe..30477cc 100755
      # FIXME: is this a good heuristic to find out if we're on iSeries?
      if [ -d /proc/iSeries ]; then
  	[ -n "$verbose" ] && echo "On an iSeries, just making img file"
-@@ -537,6 +544,15 @@ while [ $# -gt 0 ]; do
+@@ -544,6 +551,15 @@ while [ $# -gt 0 ]; do
  	    initrd="remove"
  	    ;;
  
@@ -61,5 +61,5 @@ index 7fec1fe..30477cc 100755
  	    dracut=--dracut
  	    ;;
 -- 
-1.9.3
+2.4.3
 

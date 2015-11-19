@@ -1,7 +1,7 @@
-From 1d7f20b6b0f803f960cc9375816d94cc3270d711 Mon Sep 17 00:00:00 2001
+From 939f2d3dc981fe6a3258ac943673c43d7a4964a1 Mon Sep 17 00:00:00 2001
 From: no one <noone@example.com>
 Date: Thu, 13 Feb 2014 10:30:11 -0500
-Subject: [PATCH 10/16] Use the correct load commands for aarch64 efi.
+Subject: [PATCH 08/41] Use the correct load commands for aarch64 efi.
 
 Resolves: rhbz#1081269
 ---
@@ -10,7 +10,7 @@ Resolves: rhbz#1081269
  2 files changed, 21 insertions(+), 3 deletions(-)
 
 diff --git a/grubby.c b/grubby.c
-index 4773852..74818a2 100644
+index aa228c3..0205882 100644
 --- a/grubby.c
 +++ b/grubby.c
 @@ -714,10 +714,17 @@ static enum lineType_e preferredLineType(enum lineType_e type,
@@ -60,5 +60,5 @@ index 5be4006..1d28fb1 100755
          --title='title' --initrd=/boot/new-initrd --boot-filesystem=/boot/ \
          --copy-default --efi
 -- 
-1.9.3
+2.4.3
 

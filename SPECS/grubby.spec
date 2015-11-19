@@ -1,29 +1,60 @@
 Name: grubby
 Version: 8.28
-Release: 11%{?dist}
+Release: 17%{?dist}
 Summary: Command line tool for updating bootloader configs
 Group: System Environment/Base
 License: GPLv2+
 URL: http://git.fedorahosted.org/git/grubby.git
 Source0: https://git.fedorahosted.org/cgit/grubby.git/snapshot/%{name}-%{version}-1.tar.bz2
-Patch0001: 0001-Use-PREFIX-during-make-install.patch
-Patch0002: 0002-Honor-linux16-and-initrd16.patch
-Patch0003: 0003-Only-set-RPM_OPT_FLAGS-if-undefined.patch
-Patch0004: 0004-Drop-SEGV-handler.patch
-Patch0005: 0005-grub-Fix-a-crash-with-kernel-line-without-being-prec.patch
+Patch0001: 0001-Only-set-RPM_OPT_FLAGS-if-undefined.patch
+Patch0002: 0002-If-we-re-using-multiboot-add-a-new-mbmodule-not-an-i.patch
+Patch0003: 0003-Use-PREFIX-during-make-install.patch
+Patch0004: 0004-Honor-linux16-and-initrd16.patch
+Patch0005: 0005-If-we-re-on-a-zipl-based-platform-use-banner-passed-.patch
 Patch0006: 0006-Support-devicetree-directive-in-grub2.patch
 Patch0007: 0007-Actually-USE-DEVTREE-in-new-kernel-pkg.patch
-Patch0008: 0008-Fix-bad-check-for-new-kernel-pkg-s-command-line-argu.patch
-Patch0009: 0009-Actually-do-a-fix-for-rhbz-1082318-that-fixes-the-is.patch
-Patch0010: 0010-Use-the-correct-load-commands-for-aarch64-efi.patch
-Patch0011: 0011-Tell-a-slightly-better-fib-about-default-bootloader-.patch
-Patch0012: 0012-Make-findTemplate-actually-return-the-saved-default.patch
-Patch0013: 0013-If-we-re-using-multiboot-add-a-new-mbmodule-not-an-i.patch
-Patch0014: 0014-Support-filtering-update-kernel-by-title-as-well.patch
-Patch0015: 0015-If-we-re-on-a-zipl-based-platform-use-banner-passed-.patch
-Patch0016: 0016-Conditionally-create-debug-entries-when-installing-k.patch
-Patch0017: 0001-Don-t-put-spaces-in-debug-entries-on-zipl-platforms.patch
-Patch0018: 0002-Strdup-the-right-place-in-title-extraction.patch
+Patch0008: 0008-Use-the-correct-load-commands-for-aarch64-efi.patch
+Patch0009: 0009-Always-choose-linux-initrd-on-efi-only-platforms.patch
+Patch0010: 0010-extlinux-Understand-default-properly.patch
+Patch0011: 0011-extlinux-Add-test-suite.patch
+Patch0012: 0012-grub-Fix-a-crash-with-kernel-line-without-being-prec.patch
+Patch0013: 0013-grub-Remove-a-redundant-test.patch
+Patch0014: 0014-Fix-bad-check-for-new-kernel-pkg-s-command-line-argu.patch
+Patch0015: 0015-Previous-ARM-64-bit-test-had-the-wrong-compiler-defi.patch
+Patch0016: 0016-Actually-do-a-fix-for-rhbz-1082318-that-fixes-the-is.patch
+Patch0017: 0017-Strip-the-LT_END-line-from-a-new-stanza-before-addin.patch
+Patch0018: 0018-Fix-a-wrong-test-case-lacked-boot-filesystem.patch
+Patch0019: 0019-Don-t-go-past-the-last-element-of-indexVars-in-findE.patch
+Patch0020: 0020-Tell-a-slightly-better-fib-about-default-bootloader-.patch
+Patch0021: 0021-Make-findTemplate-actually-return-the-saved-default.patch
+Patch0022: 0022-Support-filtering-update-kernel-by-title-as-well.patch
+Patch0023: 0023-Conditionally-create-debug-entries-when-installing-k.patch
+Patch0024: 0024-Always-error-check-getLineByType.patch
+Patch0025: 0025-Get-the-error-checking-on-getLineByType-return-right.patch
+Patch0026: 0026-Fix-ppc-kernelName-when-invoked-by-installkernel.patch
+Patch0027: 0027-Update-grubby-man-page-for-Power8-PPC64LE.patch
+Patch0028: 0028-Update-man-page-to-include-default-config-file-for-s.patch
+Patch0029: 0029-Split-the-test-case-for-rescue-images-into-tests-wit.patch
+Patch0030: 0030-Actually-get-the-test-from-a7800d8f-right.patch
+Patch0031: 0031-Strdup-the-right-place-in-title-extraction.patch
+Patch0032: 0032-Make-the-cases-for-0cb78dab-actually-work-not-just-n.patch
+Patch0033: 0033-grub2ExtractTitle-and-extractTitle-don-t-do-the-same.patch
+Patch0034: 0034-Set-envFile-from-env-when-bootloader-is-not-specifie.patch
+Patch0035: 0035-grubby-properly-handle-mixed-and-and-nested-quotes.patch
+Patch0036: 0036-Don-t-put-spaces-in-debug-entries-on-zipl-platforms.patch
+Patch0037: 0037-Drop-SEGV-handler.patch
+Patch0038: 0038-Add-a-bunch-of-tests-for-various-default-kernel-titl.patch
+Patch0039: 0039-Emit-better-systemd-debug-settings-on-debug-entries.patch
+Patch0040: 0040-Make-the-grub1-defaultkernel-test-more-reliable.patch
+Patch0041: 0041-Work-around-aarch64-not-having-quite-the-same-grub-c.patch
+Patch0042: 0001-ppc64le-sync-grub.cfg-changes-to-disk-1212114.patch
+Patch0043: 0001-Make-it-possible-to-run-test.sh-verbose-from-the-mak.patch
+Patch0044: 0001-Don-t-leak-from-one-extractTitle-call.patch
+Patch0045: 0002-Better-formatting.patch
+Patch0046: 0003-Make-SET_VARIABLE-get-handled-individually-in-GetNex.patch
+Patch0047: 0001-Specify-bootloader-directory-in-the-test-case-for-11.patch
+Patch0048: 0001-Fix-some-coverity-concerns.patch
+Patch0049: 0001-Always-do-the-rungrubby-debug-after-the-normal-kerne.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: pkgconfig glib2-devel popt-devel 
@@ -94,6 +125,43 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Mon Oct 26 2015 Peter Jones <pjones@redhat.com> - 8.28-17
+- Fix the ordering of creating the debug entries, so they don't get picked
+  when we're choosing kernel command line defaults on upgrades.
+  Related: rhbz#1212128
+
+* Thu Sep 10 2015 Peter Jones <pjones@redhat.com> - 8.28-16
+- Fix some coverity concerns and other issues with 8.28-15...
+  Resolves: rhbz#1152550
+
+* Thu Sep 10 2015 Peter Jones <pjones@redhat.com> - 8.28-15
+- Fix some coverity concerns and other issues with 8.28-14 (sigh)
+  Resolves: rhbz#1152550
+
+* Tue Sep 01 2015 Peter Jones <pjones@redhat.com> - 8.28-14
+- Handle "set variable" commands separately from other parsing in grubby's
+  GetNextLine()
+  Resolves: rhbz#1152550
+
+* Wed Aug 05 2015 Robert Marshall <rmarshall@redhat.com> - 8.28-13
+- Ensure file changes sync to disk on ppc64le platform.
+  Related: rhbz#1212114
+
+* Thu Jul 02 2015 Peter Jones <pjones@redhat.com> - 8.28-12
+- Do a better job recognizing "title" and "default" position and formatting
+  on extlinux
+  Resolves: rhbz#1200045
+- Do a better job recognizing stanza names and defaults on grub1 and grub2
+  Related: rhbz#1142545
+- (reordered some patches to match the ordering in master)
+  Related: rhbz#1200045
+  Related: rhbz#1142545
+- Add test suite coverage and minor fixes related to zipl and
+  --default-{kernel,index,title}
+  Related: rhbz#1184014
+- Use systemd debug options that work on RHEL 7
+  Resolves: rhbz#1212128
+
 * Tue Nov 11 2014 Peter Jones <pjones@redhat.com> - 8.28-11
 - Fix a memory corruption issue we're hitting on s390/s390x
   Resolves: rhbz#1152152

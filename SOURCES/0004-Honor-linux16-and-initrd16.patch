@@ -1,7 +1,7 @@
-From a2c98347462a78a162525496ef694190018fb66c Mon Sep 17 00:00:00 2001
+From 5a5b33da8239428245f3595848f10c0f184041b3 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Mon, 18 Nov 2013 14:44:13 -0500
-Subject: [PATCH 02/16] Honor "linux16" and "initrd16"
+Subject: [PATCH 04/41] Honor "linux16" and "initrd16"
 
 Resolves: rhbz#1031192
 Resolves: rhbz#1034743
@@ -21,7 +21,7 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  create mode 100644 test/results/add/g2-1.11
 
 diff --git a/grubby.c b/grubby.c
-index bbca9d0..4488636 100644
+index d91a847..aa228c3 100644
 --- a/grubby.c
 +++ b/grubby.c
 @@ -90,7 +90,9 @@ enum lineType_e {
@@ -153,7 +153,7 @@ index bbca9d0..4488636 100644
  	    if (!line) {
  		/* no LT_KERNEL or LT_MBMODULE in this entry? */
  		continue;
-@@ -3264,10 +3279,10 @@ int updateInitrd(struct grubConfig * cfg, const char * image,
+@@ -3300,10 +3315,10 @@ int updateInitrd(struct grubConfig * cfg, const char * image,
      if (!image) return 0;
  
      for (; (entry = findEntryByPath(cfg, image, prefix, &index)); index++) {
@@ -166,7 +166,7 @@ index bbca9d0..4488636 100644
          if (line)
              removeLine(entry, line);
          if (prefix) {
-@@ -3278,8 +3293,21 @@ int updateInitrd(struct grubConfig * cfg, const char * image,
+@@ -3314,8 +3329,21 @@ int updateInitrd(struct grubConfig * cfg, const char * image,
  	endLine = getLineByType(LT_ENTRY_END, entry->lines);
  	if (endLine)
  	    removeLine(entry, endLine);
@@ -190,7 +190,7 @@ index bbca9d0..4488636 100644
          if (!line)
  	    return 1;
  	if (endLine) {
-@@ -3877,6 +3905,7 @@ int addNewKernel(struct grubConfig * config, struct singleEntry * template,
+@@ -3913,6 +3941,7 @@ int addNewKernel(struct grubConfig * config, struct singleEntry * template,
  	switch (config->cfi->entryStart) {
  	    case LT_KERNEL:
  	    case LT_KERNEL_EFI:
@@ -198,7 +198,7 @@ index bbca9d0..4488636 100644
  		if (new->multiboot && config->cfi->mbHyperFirst) {
  		    /* fall through to LT_HYPER */
  		} else {
-@@ -4435,7 +4464,7 @@ int main(int argc, const char ** argv) {
+@@ -4471,7 +4500,7 @@ int main(int argc, const char ** argv) {
  	if (!entry) return 0;
  	if (!suitableImage(entry, bootPrefix, 0, flags)) return 0;
  
@@ -634,5 +634,5 @@ index 0000000..a11cb41
 +### BEGIN /etc/grub.d/90_persistent ###
 +### END /etc/grub.d/90_persistent ###
 -- 
-1.9.3
+2.4.3
 

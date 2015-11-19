@@ -1,7 +1,7 @@
-From a045b730c7d5296097aab3b4194847165eed26dc Mon Sep 17 00:00:00 2001
+From e990379f5c3c2a2ffe9b9e4a1afae0df0d8dcf80 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Mon, 15 Sep 2014 14:31:01 -0400
-Subject: [PATCH 12/16] Make findTemplate actually return the saved default.
+Subject: [PATCH 21/41] Make findTemplate actually return the saved default.
 
 Really not sure why this wasn't returning here before; going into the
 loop below is just going to clobber all that it's done.
@@ -13,10 +13,10 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/grubby.c b/grubby.c
-index 74818a2..6cfc5b7 100644
+index 4462fb9..6670ff0 100644
 --- a/grubby.c
 +++ b/grubby.c
-@@ -2108,8 +2108,12 @@ struct singleEntry * findTemplate(struct grubConfig * cfg, const char * prefix,
+@@ -2114,8 +2114,12 @@ struct singleEntry * findTemplate(struct grubConfig * cfg, const char * prefix,
  		} else {
  		    entry = findEntryByTitle(cfg, defTitle, &index);
  		}
@@ -31,5 +31,5 @@ index 74818a2..6cfc5b7 100644
  	}
      } else if (cfg->defaultImage > -1) {
 -- 
-1.9.3
+2.4.3
 

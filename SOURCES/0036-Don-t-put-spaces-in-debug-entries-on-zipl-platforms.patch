@@ -1,7 +1,7 @@
-From d02b178988837a37f8a9e88bcdc54f4c169ab5d7 Mon Sep 17 00:00:00 2001
+From 9d37eca5d9ec131d9129d320d983bd02fbac4f02 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 11 Nov 2014 10:46:08 -0500
-Subject: [PATCH 1/2] Don't put spaces in debug entries on zipl platforms.
+Subject: [PATCH 36/41] Don't put spaces in debug entries on zipl platforms.
 
 Because of course zipl can't handle spaces.
 
@@ -13,7 +13,7 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/new-kernel-pkg b/new-kernel-pkg
-index 9f3b192..811b989 100755
+index 527f8fb..f6369e4 100755
 --- a/new-kernel-pkg
 +++ b/new-kernel-pkg
 @@ -140,7 +140,11 @@ rungrubby() {
@@ -30,5 +30,5 @@ index 9f3b192..811b989 100755
  		shift
  	else
 -- 
-1.9.3
+2.4.3
 

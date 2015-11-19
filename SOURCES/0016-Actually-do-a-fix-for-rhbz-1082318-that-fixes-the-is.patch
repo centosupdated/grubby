@@ -1,7 +1,7 @@
-From 6125b964c666c57fc10746d9b1a4d02167cf3689 Mon Sep 17 00:00:00 2001
+From 1c21e19ae3847f7ca25d466c5af04d0137a28f36 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 1 Apr 2014 08:48:09 -0400
-Subject: [PATCH 09/16] Actually do a fix for rhbz#1082318 that fixes the issue
+Subject: [PATCH 16/41] Actually do a fix for rhbz#1082318 that fixes the issue
  there.
 
 News: after all these years I'm still terrible at shell scripts, just
@@ -15,7 +15,7 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/new-kernel-pkg b/new-kernel-pkg
-index 5fb0949..e6096ca 100755
+index 034fa3b..d9a9b67 100755
 --- a/new-kernel-pkg
 +++ b/new-kernel-pkg
 @@ -153,7 +153,7 @@ install() {
@@ -28,5 +28,5 @@ index 5fb0949..e6096ca 100755
  	DEVTREE="--devtree $devtreefile"
      fi
 -- 
-1.9.3
+2.4.3
 

@@ -1,7 +1,7 @@
-From 45561f504ef2329d0461b8d2c38447f54610f12e Mon Sep 17 00:00:00 2001
+From e19e664d4fcb1637f8ba4a4a088454acf2f94334 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Thu, 12 Sep 2013 20:41:33 +0200
-Subject: [PATCH 13/16] If we're using multiboot, add a new mbmodule not an
+Subject: [PATCH 02/41] If we're using multiboot, add a new mbmodule not an
  initramfs
 
 I really don't know how this ever worked.
@@ -14,10 +14,10 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  2 files changed, 47 insertions(+), 3 deletions(-)
 
 diff --git a/grubby.c b/grubby.c
-index 6cfc5b7..c82ab00 100644
+index bbca9d0..d91a847 100644
 --- a/grubby.c
 +++ b/grubby.c
-@@ -3281,6 +3281,42 @@ int updateImage(struct grubConfig * cfg, const char * image,
+@@ -3255,6 +3255,42 @@ int updateImage(struct grubConfig * cfg, const char * image,
      return rc;
  }
  
@@ -60,7 +60,7 @@ index 6cfc5b7..c82ab00 100644
  int updateInitrd(struct grubConfig * cfg, const char * image,
                   const char * prefix, const char * initrd) {
      struct singleEntry * entry;
-@@ -4519,8 +4555,15 @@ int main(int argc, const char ** argv) {
+@@ -4496,8 +4532,15 @@ int main(int argc, const char ** argv) {
      if (updateImage(config, updateKernelPath, bootPrefix, newKernelArgs,
                      removeArgs, newMBKernelArgs, removeMBKernelArgs)) return 1;
      if (updateKernelPath && newKernelInitrd) {
@@ -79,10 +79,10 @@ index 6cfc5b7..c82ab00 100644
      if (addNewKernel(config, template, bootPrefix, newKernelPath, 
                       newKernelTitle, newKernelArgs, newKernelInitrd, 
 diff --git a/new-kernel-pkg b/new-kernel-pkg
-index e6096ca..fe0d55a 100755
+index 7fec1fe..6373385 100755
 --- a/new-kernel-pkg
 +++ b/new-kernel-pkg
-@@ -411,7 +411,8 @@ update() {
+@@ -404,7 +404,8 @@ update() {
  	    --update-kernel=$kernelImage \
  	    $INITRD \
  	    ${kernargs:+--args="$kernargs"} \
@@ -93,5 +93,5 @@ index e6096ca..fe0d55a 100755
  	[ -n "$verbose" ] && echo "$grubConfig does not exist, not running grubby"
      fi
 -- 
-1.9.3
+2.4.3
 

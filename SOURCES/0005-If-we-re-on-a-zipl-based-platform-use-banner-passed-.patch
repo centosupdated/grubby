@@ -1,7 +1,7 @@
-From f4ba2c9deba2a6575668c1c602621b3f596a7ea6 Mon Sep 17 00:00:00 2001
+From ce1c4cd2bbb326729ffaf186e96548bcf225dd11 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Wed, 22 Jan 2014 17:16:06 -0500
-Subject: [PATCH 15/16] If we're on a zipl-based platform, use --banner passed
+Subject: [PATCH 05/41] If we're on a zipl-based platform, use --banner passed
  to us (sanitized.)
 
 "lilo" type bootloaders have gotten $version as their title since
@@ -18,10 +18,10 @@ Signed-off-by: Peter Jones <pjones@redhat.com>
  1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/new-kernel-pkg b/new-kernel-pkg
-index fe0d55a..d9a9b67 100755
+index 6373385..4fa94b7 100755
 --- a/new-kernel-pkg
 +++ b/new-kernel-pkg
-@@ -186,10 +186,16 @@ install() {
+@@ -179,10 +179,16 @@ install() {
  
  
      if [ -n "$banner" ]; then
@@ -41,7 +41,7 @@ index fe0d55a..d9a9b67 100755
      elif [ -f /etc/redhat-release ]; then
  	title="$(sed 's/ release.*$//' < /etc/redhat-release) ($version)"
      else
-@@ -237,7 +243,7 @@ install() {
+@@ -230,7 +236,7 @@ install() {
  	[ -n "$verbose" ] && echo "adding $version to $liloConfig"
  
  	$grubby --add-kernel=$kernelImage $INITRD \
@@ -51,5 +51,5 @@ index fe0d55a..d9a9b67 100755
  		--args="root=$rootdevice $kernargs" --remove-kernel="TITLE=$version" \
  		--$liloFlag
 -- 
-1.9.3
+2.4.3
 

@@ -1,7 +1,7 @@
-From 3639952b57652657a316de0d170d93fc7a34b20a Mon Sep 17 00:00:00 2001
+From 591c275f45202e8f0d2d8f1c719ef224a2ec325c Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Mon, 15 Sep 2014 15:20:34 -0400
-Subject: [PATCH 16/16] Conditionally create debug entries when installing
+Subject: [PATCH 23/41] Conditionally create debug entries when installing
  kernels.
 
 if /etc/sysconfig/kernel has MAKEDEBUG set to "yes", create non-default
@@ -306,5 +306,5 @@ index d9a9b67..70f6118 100755
  	[ -n "$verbose" ] && echo "$extlinuxConfig does not exist, not running grubby"
      fi
 -- 
-1.9.3
+2.4.3
 

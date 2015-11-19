@@ -1,7 +1,7 @@
-From b2ca7caef3da7bc3ca7a90c1d39f2dc42770a682 Mon Sep 17 00:00:00 2001
+From ae451cb921126aa965abfe79c8716b7367c690de Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Wed, 27 Nov 2013 16:59:48 +0100
-Subject: [PATCH 05/16] grub: Fix a crash with kernel line without being
+Subject: [PATCH 12/41] grub: Fix a crash with kernel line without being
  preceded by title
 
 Quite obviously this implies a broken configuration file where a lone kernel
@@ -19,10 +19,10 @@ Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/grubby.c b/grubby.c
-index d33ce6e..4773852 100644
+index 21c5044..3cded58 100644
 --- a/grubby.c
 +++ b/grubby.c
-@@ -1188,7 +1188,7 @@ static struct grubConfig * readConfig(const char * inName,
+@@ -1193,7 +1193,7 @@ static struct grubConfig * readConfig(const char * inName,
  	     * lines came earlier in the template, make sure to use LT_HYPER 
  	     * instead of LT_KERNEL now
  	     */
@@ -32,5 +32,5 @@ index d33ce6e..4773852 100644
  
          } else if (line->type == LT_MBMODULE) {
 -- 
-1.9.3
+2.4.3
 
