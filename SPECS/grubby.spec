@@ -1,6 +1,6 @@
 Name: grubby
 Version: 8.28
-Release: 17%{?dist}
+Release: 18%{?dist}
 Summary: Command line tool for updating bootloader configs
 Group: System Environment/Base
 License: GPLv2+
@@ -47,14 +47,25 @@ Patch0038: 0038-Add-a-bunch-of-tests-for-various-default-kernel-titl.patch
 Patch0039: 0039-Emit-better-systemd-debug-settings-on-debug-entries.patch
 Patch0040: 0040-Make-the-grub1-defaultkernel-test-more-reliable.patch
 Patch0041: 0041-Work-around-aarch64-not-having-quite-the-same-grub-c.patch
-Patch0042: 0001-ppc64le-sync-grub.cfg-changes-to-disk-1212114.patch
-Patch0043: 0001-Make-it-possible-to-run-test.sh-verbose-from-the-mak.patch
-Patch0044: 0001-Don-t-leak-from-one-extractTitle-call.patch
-Patch0045: 0002-Better-formatting.patch
-Patch0046: 0003-Make-SET_VARIABLE-get-handled-individually-in-GetNex.patch
-Patch0047: 0001-Specify-bootloader-directory-in-the-test-case-for-11.patch
-Patch0048: 0001-Fix-some-coverity-concerns.patch
-Patch0049: 0001-Always-do-the-rungrubby-debug-after-the-normal-kerne.patch
+Patch0042: 0042-ppc64le-sync-grub.cfg-changes-to-disk-1212114.patch
+Patch0043: 0043-Make-it-possible-to-run-test.sh-verbose-from-the-mak.patch
+Patch0044: 0044-Don-t-leak-from-one-extractTitle-call.patch
+Patch0045: 0045-Better-formatting.patch
+Patch0046: 0046-Make-SET_VARIABLE-get-handled-individually-in-GetNex.patch
+Patch0047: 0047-Specify-bootloader-directory-in-the-test-case-for-11.patch
+Patch0048: 0048-Fix-some-coverity-concerns.patch
+Patch0049: 0049-Always-do-the-rungrubby-debug-after-the-normal-kerne.patch
+Patch0050: 0050-grubby-add-set-index-to-specify-which-position-to-ad.patch
+Patch0051: 0051-Fix-thinko-on-set-index-naming.patch
+Patch0052: 0052-Fix-a-typo-on-the-rhel-7.3-branch.patch
+Patch0053: 0053-Add-a-test-case-for-a-failure-rmarshall-saw-in-set-i.patch
+Patch0054: 0054-Ensure-command-line-updates-also-honor-set-index.patch
+Patch0055: 0055-Change-debug-entry-insertion-order-rhbz-1285601.patch
+Patch0056: 0056-Reorganize-grubby-man-page-1232168.patch
+Patch0057: 0057-Update-grubby-man-page-contents-bz1232168.patch
+Patch0058: 0058-Fix-inline-help-typo-1232168.patch
+Patch0059: 0059-More-edits-for-grubby.8-1232168.patch
+Patch0060: 0060-Minor-man-page-changes-1232168.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: pkgconfig glib2-devel popt-devel 
@@ -70,6 +81,7 @@ Requires: s390utils-base
 %ifarch %{arm}
 Requires: uboot-tools
 %endif
+Requires: system-release
 
 %description
 grubby  is  a command line tool for updating and displaying information about 
@@ -125,6 +137,17 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Fri Jul 01 2016 rmarshall@redhat.com - 8.28-18
+- Patched new-kernel-pkg so that kernel installations when MAKEDEBUG is
+  set would put the debugging entries after the non-debugging entries.
+  Resolves: #1285601
+- Re-numbered the last set of patches to go with the flow. No actual
+  changes to the patches; just a git mv to rename.
+- Re-organized and updated the grubby man page contents to include some
+  features that were not documented as well as correct typos and
+  re-write some entries for better clarity.
+  Resolves: #1232168
+
 * Mon Oct 26 2015 Peter Jones <pjones@redhat.com> - 8.28-17
 - Fix the ordering of creating the debug entries, so they don't get picked
   when we're choosing kernel command line defaults on upgrades.
