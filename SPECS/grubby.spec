@@ -84,6 +84,9 @@ Patch0074: 0074-Add-s390-s390x-set-default-index-test-1285601.patch
 Patch0075: 0075-Fix-setDefaultImage-for-s390-s390x-1285601.patch
 Patch0076: 0076-grubby-Make-sure-configure-BOOTLOADER-variables-are-.patch
 
+##only for arm
+Patch1000: 1000-Update-extlinux.conf-with-sed-instead-of-backporting.patch
+
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: pkgconfig glib2-devel popt-devel 
 BuildRequires: libblkid-devel git
@@ -97,6 +100,7 @@ Requires: s390utils-base
 %endif
 %ifarch %{arm}
 Requires: uboot-tools
+Requires: extlinux-bootloader
 %endif
 Requires: system-release
 
@@ -160,6 +164,10 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Tue Oct 30 2018 pablo@fliagreco.com.ar - 8.28-25
+- Fix fdtdir on extlinux.conf
+- Add extlinux-bootloader require on armhfp
+
 * Tue Aug 14 2018 Peter Jones <pjones@redhat.com> - 8.28-25
 - Ensure /etc/sysconfig/kernel has a stable mode, now that rpm handles ghost
   files differently.
