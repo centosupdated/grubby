@@ -1,6 +1,6 @@
 Name: grubby
 Version: 8.40
-Release: 34%{?dist}
+Release: 37%{?dist}
 Summary: Command line tool for updating BootLoaderSpec files
 License: GPLv2+
 URL: https://github.com/rhinstaller/grubby
@@ -85,6 +85,7 @@ Requires: grub2-tools
 Requires: s390utils-base
 %endif
 Requires: findutils
+Requires: util-linux
 
 %description
 This package provides a grubby compatibility script that manages
@@ -165,6 +166,24 @@ current boot environment.
 %{_mandir}/man8/*.8*
 
 %changelog
+* Mon May 20 2019 Javier Martinez Canillas <javierm@redhat.com> - 8.40-37
+- grubby-bls: unset default entry if is the one being removed
+  Resolves: rhbz#1668329
+- grubby-bls: error if args or remove-args is used without update-kernel
+  Related: rhbz#1690765
+- grubby-bls: make --update-kernel ALL to update kernelopts var in grubenv
+  Resolves: rhbz#1690765
+- grubby-bls: fix --add-kernel not working when using the --args option
+  Related: rhbz#1690765
+
+* Mon May 06 2019 Javier Martinez Canillas <javierm@redhat.com> - 8.40-36
+- grubby-bls: show absolute path when printing error about incorrect param
+  Related: rhbz#1706091
+
+* Fri May 03 2019 Javier Martinez Canillas <javierm@redhat.com> - 8.40-35
+- Use mountpoint command to check whether /boot is a mount point
+  Resolves: rhbz#1706091
+
 * Wed Dec 19 2018 Javier Martinez Canillas <javierm@redhat.com> - 8.40-34
 - grubby-bls: expand all variables in options field when updating it
   Resolves: rhbz#1660700
