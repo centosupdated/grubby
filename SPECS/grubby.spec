@@ -88,6 +88,8 @@ Patch0078: 0078-Check-that-pointers-are-not-NULL-before-dereferencin.patch
 Patch0079: 0079-Improve-man-page-for-info-option.patch
 Patch0080: 0080-Print-default-image-even-if-isn-t-a-suitable-one.patch
 
+Patch1000: 1000-Update-extlinux.conf-with-sed-instead-of-backporting.patch
+
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: pkgconfig glib2-devel popt-devel 
 BuildRequires: libblkid-devel git
@@ -101,6 +103,7 @@ Requires: s390utils-base
 %endif
 %ifarch %{arm}
 Requires: uboot-tools
+Requires: extlinux-bootloader
 %endif
 Requires: system-release
 
