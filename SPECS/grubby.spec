@@ -1,6 +1,6 @@
 Name: grubby
 Version: 8.40
-Release: 37%{?dist}
+Release: 38%{?dist}
 Summary: Command line tool for updating BootLoaderSpec files
 License: GPLv2+
 URL: https://github.com/rhinstaller/grubby
@@ -166,6 +166,16 @@ current boot environment.
 %{_mandir}/man8/*.8*
 
 %changelog
+* Thu Nov 28 2019 Javier Martinez Canillas <javierm@redhat.com> - 8.40-38
+- grubby-bls: don't print rpm-sort error messages
+  Resolves: rhbz#1731924
+- grubby-bls: remove -o option and support -c for ppc64le grub config
+  Resolves: rhbz#1758598
+- grubby-bls: fix logic to check if the kernelopts var is defined in a BLS
+  Resolves: rhbz#1726514
+- grubby-bls: don't update grubenv when generating grub.cfg for ppc64le
+  Related: rhbz#1726514
+
 * Mon May 20 2019 Javier Martinez Canillas <javierm@redhat.com> - 8.40-37
 - grubby-bls: unset default entry if is the one being removed
   Resolves: rhbz#1668329
