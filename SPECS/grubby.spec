@@ -1,6 +1,6 @@
 Name: grubby
 Version: 8.40
-Release: 38%{?dist}
+Release: 41%{?dist}
 Summary: Command line tool for updating BootLoaderSpec files
 License: GPLv2+
 URL: https://github.com/rhinstaller/grubby
@@ -13,6 +13,7 @@ Source1: grubby-bls
 Source2: grubby.in
 Source3: installkernel.in
 Source4: installkernel-bls
+Source5: grubby.8
 Patch0001: 0001-Set-envFile-from-env-when-bootloader-is-not-specifie.patch
 Patch0002: 0002-add-README-with-description-of-the-test-suite.patch
 Patch0003: 0003-Fix-some-stray-whitespace.patch
@@ -120,12 +121,14 @@ make install DESTDIR=$RPM_BUILD_ROOT mandir=%{_mandir} sbindir=%{_sbindir} libex
 mkdir -p %{buildroot}%{_libexecdir}/{grubby,installkernel}/ %{buildroot}%{_sbindir}/
 mv -v %{buildroot}%{_sbindir}/grubby %{buildroot}%{_libexecdir}/grubby/grubby
 mv -v %{buildroot}%{_sbindir}/installkernel %{buildroot}%{_libexecdir}/installkernel/installkernel
-cp -v %{SOURCE1} %{buildroot}%{_libexecdir}/grubby/
-cp -v %{SOURCE4} %{buildroot}%{_libexecdir}/installkernel/
+install -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/grubby/
+install -m 0755 %{SOURCE4} %{buildroot}%{_libexecdir}/installkernel/
 sed -e "s,@@LIBEXECDIR@@,%{_libexecdir}/grubby,g" %{SOURCE2} \
 	> %{buildroot}%{_sbindir}/grubby
 sed -e "s,@@LIBEXECDIR@@,%{_libexecdir}/installkernel,g" %{SOURCE3} \
 	> %{buildroot}%{_sbindir}/installkernel
+rm %{buildroot}%{_mandir}/man8/grubby.8*
+install -m 0644 %{SOURCE5} %{buildroot}%{_mandir}/man8/
 
 %package deprecated
 Summary: Legacy command line tool for updating bootloader configs
@@ -166,6 +169,28 @@ current boot environment.
 %{_mandir}/man8/*.8*
 
 %changelog
+* Thu May 07 2020 Javier Martinez Canillas <javierm@redhat.com> - 8.40-41
+- grubby-bls: only attempt to update the cmdline if was already set
+  Related: rhbz#1152027
+
+* Wed May 06 2020 Javier Martinez Canillas <javierm@redhat.com> - 8.40-40
+- Fix installed man page file mode bits
+  Related: rhbz#1812065
+
+* Wed Apr 29 2020 Javier Martinez Canillas <javierm@redhat.com> - 8.40-39
+- grubby-bls: strip only /boot from paths
+  Resolves: rhbz#1738238
+- Make grubby to also update GRUB_CMDLINE_LINUX in /etc/default/grub
+  Resolves: rhbz#1152027
+- grubby-bls: fix corner case when a kernel param value contains a '='
+  Resolves: rhbz#1787584
+- grubby-bls: update man page to match options in current wrapper script
+  Resolves: rhbz#1812065
+- grubby-bls: always escape the delimiter character used in sed commands
+  Related: rhbz#1787584
+- grubby-bls: add a --no-etc-grub-update option
+  Related: rhbz#1152027
+
 * Thu Nov 28 2019 Javier Martinez Canillas <javierm@redhat.com> - 8.40-38
 - grubby-bls: don't print rpm-sort error messages
   Resolves: rhbz#1731924
