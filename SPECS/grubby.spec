@@ -1,6 +1,6 @@
 Name: grubby
 Version: 8.40
-Release: 54%{?dist}
+Release: 55%{?dist}
 Summary: Command line tool for updating bootloader configs
 License: GPLv2+
 URL: https://github.com/rhinstaller/grubby
@@ -131,6 +131,10 @@ current boot environment.
  %{_mandir}/man8/*.8*
 
 %changelog
+* Mon Feb 07 2022 Robbie Harwood <rharwood@redhat.com> 8.40-55
+- Sync grubby-bls with Fedora
+- Resolves: #1949904
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 8.40-54
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
