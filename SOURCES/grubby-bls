@@ -511,6 +511,24 @@ update_bls_fragment() {
         fi
     elif [[ $bootloader = grub2 ]]; then
         opts="$(grub2-editenv "${env}" list | grep kernelopts | sed -e "s/kernelopts=//")"
+    elif [[ $bootloader = zipl ]]; then
+	if [[ ! -f /etc/kernel/cmdline ]]; then
+	    # anaconda could create this, but we'd just end up in the same
+	    # place.
+	    sed 's/BOOT_IMAGE=[^ ]*//' /proc/cmdline > /etc/kernel/cmdline
+	fi
+	if [[ $param = "ALL" ]] && [[ -n $remove_args || -n $add_args ]]; then
+	    read old_args < /etc/kernel/cmdline
+	    opts="$(update_args "${old_args}" "${remove_args}" "${add_args}")"
+	    echo "$opts" > /etc/kernel/cmdline
+	fi
+    fi
+
+    if [[ $bootloader = grub2 ]] && [[ ! -f /etc/kernel/cmdline ]]; then
+	opts=$(grub2-editenv "${env}" list | grep kernelopts | sed 's/kernelopts=//')
+	if [[ -n $opts ]]; then
+	    echo "opts" > /etc/kernel/cmdline
+	fi
     fi
 
     for i in ${indexes[*]}; do
