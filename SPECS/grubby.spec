@@ -1,6 +1,6 @@
 Name: grubby
 Version: 8.40
-Release: 55%{?dist}
+Release: 61%{?dist}
 Summary: Command line tool for updating bootloader configs
 License: GPLv2+
 URL: https://github.com/rhinstaller/grubby
@@ -94,7 +94,7 @@ fi
 
 %package deprecated
 Summary:	Legacy command line tool for updating bootloader configs
-Conflicts:	%{name} <= 8.40-18
+Conflicts:	grubby < %{version}-%{release}
 
 %description deprecated
 This package provides deprecated, legacy grubby.  This is for temporary
@@ -128,9 +128,33 @@ current boot environment.
 %attr(0755,root,root) %{_sbindir}/grubby
 %attr(0755,root,root) %{_sbindir}/installkernel
 %attr(0755,root,root) %{_sbindir}/new-kernel-pkg
- %{_mandir}/man8/*.8*
+%{_mandir}/man8/*.8*
 
 %changelog
+* Thu Aug 25 2022 Robbie Harwood <rharwood@redhat.com> - 8.40-61
+- Sync args changes with 8.40-66.fc38
+- Resolves: #1969362
+
+* Thu Aug 11 2022 Robbie Harwood <rharwood@redhat.com> - 8.40-60
+- Handle updating /etc/kernel/cmdline
+- Resolves: #1969362
+
+* Wed Jul 20 2022 Robbie Harwood <rharwood@redhat.com> - 8.40-59
+- Appease upgrade tests by keeping deprecated version in lockstep
+- Resolves: #2105118
+
+* Tue Jul 19 2022 Robbie Harwood <rharwood@redhat.com> - 8.40-58
+- Clarify that grub files aren't used on s390x in man page
+- Resolves: #2105118
+
+* Wed Jun 22 2022 Robbie Harwood <rharwood@redhat.com> - 8.40-57
+- Revert previous change (fedora sync)
+- Resolves: #1969362
+
+* Thu Jun 02 2022 Robbie Harwood <rharwood@redhat.com> - 8.40-56
+- Additionally write to /etc/kernel/cmdline (fedora sync)
+- Resolves: #1969362
+
 * Mon Feb 07 2022 Robbie Harwood <rharwood@redhat.com> 8.40-55
 - Sync grubby-bls with Fedora
 - Resolves: #1949904
